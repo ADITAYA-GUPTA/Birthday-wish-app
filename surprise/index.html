@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="hi"><head>
+<html lang="hi">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#141338">
 <title>Aadhi raat ka surprise</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&amp;family=Hind:wght@400;500;600&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Hind:wght@400;500;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--night:#141338;--plum:#43205e;--rose:#ff6b8b;--gold:#ffbc42;--moon:#fdf3e7;
 --display:'Baloo 2',ui-rounded,system-ui,sans-serif;--body:Hind,system-ui,sans-serif;--hand:Kalam,'Comic Sans MS',cursive}
@@ -14,13 +15,13 @@ body{font:17px/1.6 var(--body);color:var(--moon);overflow-x:hidden}
 h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance}
 h1{font-size:clamp(36px,10vw,76px);font-weight:800}
 h2{font-size:clamp(28px,7.5vw,48px)}
-#sky{position:fixed;inset:0;z-index:-3;background:var(--night);transition:background-color .2s linear}
+#sky{position:fixed;inset:0;z-index:-3;background:var(--night)}
 #glow{position:fixed;inset:0;z-index:-2;background:radial-gradient(90% 55% at 50% 108%,#ff6b8b66,transparent 70%)}
 #stars{position:fixed;inset:0;z-index:-2;pointer-events:none}
 #stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--moon);animation:tw 3s ease-in-out infinite}
 @keyframes tw{50%{opacity:.15}}
 #lights{position:fixed;top:0;left:0;width:100%;height:54px;z-index:4;pointer-events:none}
-#lights circle{filter:drop-shadow(0 0 6px var(--gold));animation:tw 2.4s ease-in-out infinite}
+#lights circle{stroke:var(--gold);stroke-width:5;stroke-opacity:.28;animation:tw 2.4s ease-in-out infinite}
 .screen{display:none}
 .screen.on{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;min-height:100vh;min-height:100svh;padding:64px 20px 32px;animation:in .9s cubic-bezier(.2,.8,.2,1)}
 @keyframes in{from{opacity:0;transform:scale(1.04)}}
@@ -182,6 +183,9 @@ body:has(#start.on) #lights{display:none}
 button:disabled{opacity:.35;cursor:default}
 .help{font-size:13px;opacity:.85;margin-top:6px}
 #admin a{color:var(--gold)}
+#vload{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;white-space:nowrap;background:#000b;border-radius:99px;padding:8px 18px;font:600 15px var(--body)}
+.off,.off *,.off *::before,.off *::after{animation-play-state:paused!important}
+body.cinema #stars,body.cinema #glow{display:none}
 </style>
 </head>
 <body>
@@ -194,20 +198,20 @@ button:disabled{opacity:.35;cursor:default}
 <section class="screen on" id="start">
   <svg id="clock" viewBox="0 0 260 350" role="img" aria-label="ghadi">
     <defs>
-      <linearGradient id="au2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b8"></stop><stop offset=".3" stop-color="#d99a20"></stop><stop offset=".55" stop-color="#ffe58a"></stop><stop offset=".8" stop-color="#a86a0a"></stop><stop offset="1" stop-color="#f6cd62"></stop></linearGradient>
-      <radialGradient id="dial" cx=".4" cy=".34" r=".75"><stop offset="0" stop-color="#3a2468"></stop><stop offset=".65" stop-color="#1d0f3c"></stop><stop offset="1" stop-color="#0d0620"></stop></radialGradient>
+      <linearGradient id="au2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset=".3" stop-color="#d99a20"/><stop offset=".55" stop-color="#ffe58a"/><stop offset=".8" stop-color="#a86a0a"/><stop offset="1" stop-color="#f6cd62"/></linearGradient>
+      <radialGradient id="dial" cx=".4" cy=".34" r=".75"><stop offset="0" stop-color="#3a2468"/><stop offset=".65" stop-color="#1d0f3c"/><stop offset="1" stop-color="#0d0620"/></radialGradient>
     </defs>
-    <g id="pend"><rect x="127" y="220" width="6" height="88" fill="url(#au2)"></rect><circle cx="130" cy="316" r="27" fill="url(#au2)"></circle><circle cx="130" cy="316" r="17" fill="none" stroke="#8a5606" stroke-width="2"></circle><path d="M130 304l3 8 9 1-7 6 2 9-7-5-7 5 2-9-7-6 9-1z" fill="#fff3b8"></path></g>
-    <path d="M130 2c8 10 22 12 30 8-2 12-14 20-30 18-16 2-28-6-30-18 8 4 22 2 30-8z" fill="url(#au2)"></path>
-    <circle cx="130" cy="140" r="120" fill="url(#au2)"></circle><circle cx="130" cy="140" r="108" fill="#6d4206"></circle><circle cx="130" cy="140" r="103" fill="url(#au2)"></circle><circle cx="130" cy="140" r="96" fill="url(#dial)"></circle>
+    <g id="pend"><rect x="127" y="220" width="6" height="88" fill="url(#au2)"/><circle cx="130" cy="316" r="27" fill="url(#au2)"/><circle cx="130" cy="316" r="17" fill="none" stroke="#8a5606" stroke-width="2"/><path d="M130 304l3 8 9 1-7 6 2 9-7-5-7 5 2-9-7-6 9-1z" fill="#fff3b8"/></g>
+    <path d="M130 2c8 10 22 12 30 8-2 12-14 20-30 18-16 2-28-6-30-18 8 4 22 2 30-8z" fill="url(#au2)"/>
+    <circle cx="130" cy="140" r="120" fill="url(#au2)"/><circle cx="130" cy="140" r="108" fill="#6d4206"/><circle cx="130" cy="140" r="103" fill="url(#au2)"/><circle cx="130" cy="140" r="96" fill="url(#dial)"/>
     <g id="beads" fill="#fff3b8"></g><g id="marks"></g>
-    <circle cx="130" cy="140" r="54" fill="none" stroke="#e8b84a55" stroke-dasharray="2 5"></circle>
-    <path d="M130 92a13 13 0 1 0 12 18 10 10 0 1 1-12-18z" fill="#ffe58a"></path>
-    <line id="hh" x1="130" y1="152" x2="130" y2="90" stroke="url(#au2)" stroke-width="8" stroke-linecap="round" style="stroke:#f6cd62"></line>
-    <line id="mh" x1="130" y1="156" x2="130" y2="66" stroke="#ffe9a8" stroke-width="5" stroke-linecap="round"></line>
-    <line id="sh" x1="130" y1="166" x2="130" y2="60" stroke="#ff6b8b" stroke-width="2"></line>
-    <circle cx="130" cy="140" r="10" fill="url(#au2)"></circle><circle cx="130" cy="140" r="4" fill="#4a2a02"></circle>
-    <path d="M55 98a86 86 0 0 1 72-54" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="9" stroke-linecap="round"></path>
+    <circle cx="130" cy="140" r="54" fill="none" stroke="#e8b84a55" stroke-dasharray="2 5"/>
+    <path d="M130 92a13 13 0 1 0 12 18 10 10 0 1 1-12-18z" fill="#ffe58a"/>
+    <line id="hh" x1="130" y1="152" x2="130" y2="90" stroke="url(#au2)" stroke-width="8" stroke-linecap="round" style="stroke:#f6cd62"/>
+    <line id="mh" x1="130" y1="156" x2="130" y2="66" stroke="#ffe9a8" stroke-width="5" stroke-linecap="round"/>
+    <line id="sh" x1="130" y1="166" x2="130" y2="60" stroke="#ff6b8b" stroke-width="2"/>
+    <circle cx="130" cy="140" r="10" fill="url(#au2)"/><circle cx="130" cy="140" r="4" fill="#4a2a02"/>
+    <path d="M55 98a86 86 0 0 1 72-54" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="9" stroke-linecap="round"/>
   </svg>
   <div id="plaque"><span id="digits">11:59:55</span></div>
   <div id="count"></div>
@@ -237,11 +241,11 @@ button:disabled{opacity:.35;cursor:default}
   <h2 id="giftTitle">Yeh raha tumhara gift</h2>
   <button id="box" aria-label="gift kholo">
     <svg viewBox="0 0 240 220">
-      <ellipse cx="120" cy="208" rx="100" ry="10" fill="#0005"></ellipse>
-      <rect x="38" y="92" width="164" height="112" rx="10" fill="#e8476c"></rect><rect x="38" y="92" width="164" height="16" fill="#0002"></rect>
-      <rect x="106" y="92" width="28" height="112" fill="#ffbc42"></rect>
-      <g class="lidg"><rect x="26" y="66" width="188" height="36" rx="9" fill="#ff6b8b"></rect><rect x="106" y="66" width="28" height="36" fill="#ffd06e"></rect>
-      <path d="M120 66C80 70 52 46 70 30s44 6 50 36c6-30 32-52 50-36s-10 40-50 36z" fill="none" stroke="#ffbc42" stroke-width="13" stroke-linejoin="round"></path></g>
+      <ellipse cx="120" cy="208" rx="100" ry="10" fill="#0005"/>
+      <rect x="38" y="92" width="164" height="112" rx="10" fill="#e8476c"/><rect x="38" y="92" width="164" height="16" fill="#0002"/>
+      <rect x="106" y="92" width="28" height="112" fill="#ffbc42"/>
+      <g class="lidg"><rect x="26" y="66" width="188" height="36" rx="9" fill="#ff6b8b"/><rect x="106" y="66" width="28" height="36" fill="#ffd06e"/>
+      <path d="M120 66C80 70 52 46 70 30s44 6 50 36c6-30 32-52 50-36s-10 40-50 36z" fill="none" stroke="#ffbc42" stroke-width="13" stroke-linejoin="round"/></g>
     </svg>
   </button>
   <p class="hint">box par tap karo</p>
@@ -249,7 +253,7 @@ button:disabled{opacity:.35;cursor:default}
 
 <main id="story">
   <section class="sec" id="hero" data-say="Happy birthday!">
-    <h1>Happy Birthday<br><span data-name=""></span></h1>
+    <h1>Happy Birthday<br><span data-name></span></h1>
     <div class="arch"><div id="face"></div></div>
     <p class="hint">neeche scroll karo, subah tak chalte hain</p>
   </section>
@@ -259,7 +263,7 @@ button:disabled{opacity:.35;cursor:default}
   </section>
 
   <section class="sec" id="letter" data-say="Dhyan se padhna…">
-    <h2><span data-name=""></span>, yeh tumhare liye</h2>
+    <h2><span data-name></span>, yeh tumhare liye</h2>
     <p id="msg"></p>
   </section>
 
@@ -273,8 +277,9 @@ button:disabled{opacity:.35;cursor:default}
 
   <section id="show" data-say="">
     <div id="stage">
-      <video src="v1.mp4" poster="v1.jpg" muted="" playsinline="" preload="none" class="cur"></video>
-      <video src="v2.mp4" poster="v2.jpg" muted="" playsinline="" preload="none"></video>
+      <video poster="v1.jpg" muted playsinline preload="auto" class="cur"></video>
+      <video poster="v2.jpg" muted playsinline preload="auto"></video>
+      <p id="vload" class="hide">Video aa raha hai…</p>
       <p id="turnTip">phone tedha karke dekho</p>
       <div id="ctrl">
         <div class="bars"><i><b></b></i><i><b></b></i></div>
@@ -289,15 +294,15 @@ button:disabled{opacity:.35;cursor:default}
     <p class="hint" id="cakeTip">Har candle ki light par click karke bujhao 👆</p>
     <svg id="cake" viewBox="0 0 360 400" aria-label="cake">
       <defs>
-        <linearGradient id="t1" x1="0" x2="1"><stop offset="0" stop-color="#9c1f55"></stop><stop offset=".32" stop-color="#ff7fa6"></stop><stop offset=".6" stop-color="#e8457a"></stop><stop offset="1" stop-color="#7d1646"></stop></linearGradient>
-        <linearGradient id="t2" x1="0" x2="1"><stop offset="0" stop-color="#d8b58f"></stop><stop offset=".32" stop-color="#fffaf0"></stop><stop offset=".65" stop-color="#f7e2c6"></stop><stop offset="1" stop-color="#bd9270"></stop></linearGradient>
-        <linearGradient id="t3" x1="0" x2="1"><stop offset="0" stop-color="#3f2170"></stop><stop offset=".32" stop-color="#9d78f0"></stop><stop offset=".65" stop-color="#7049c4"></stop><stop offset="1" stop-color="#321a5c"></stop></linearGradient>
-        <linearGradient id="au" x1="0" x2="1"><stop offset="0" stop-color="#a8660c"></stop><stop offset=".3" stop-color="#fff0b0"></stop><stop offset=".55" stop-color="#e8a220"></stop><stop offset=".8" stop-color="#ffd97a"></stop><stop offset="1" stop-color="#8d5206"></stop></linearGradient>
+        <linearGradient id="t1" x1="0" x2="1"><stop offset="0" stop-color="#9c1f55"/><stop offset=".32" stop-color="#ff7fa6"/><stop offset=".6" stop-color="#e8457a"/><stop offset="1" stop-color="#7d1646"/></linearGradient>
+        <linearGradient id="t2" x1="0" x2="1"><stop offset="0" stop-color="#d8b58f"/><stop offset=".32" stop-color="#fffaf0"/><stop offset=".65" stop-color="#f7e2c6"/><stop offset="1" stop-color="#bd9270"/></linearGradient>
+        <linearGradient id="t3" x1="0" x2="1"><stop offset="0" stop-color="#3f2170"/><stop offset=".32" stop-color="#9d78f0"/><stop offset=".65" stop-color="#7049c4"/><stop offset="1" stop-color="#321a5c"/></linearGradient>
+        <linearGradient id="au" x1="0" x2="1"><stop offset="0" stop-color="#a8660c"/><stop offset=".3" stop-color="#fff0b0"/><stop offset=".55" stop-color="#e8a220"/><stop offset=".8" stop-color="#ffd97a"/><stop offset="1" stop-color="#8d5206"/></linearGradient>
       </defs>
-      <ellipse cx="180" cy="384" rx="150" ry="13" fill="#0006"></ellipse>
-      <path d="M148 350h64l14 30h-92z" fill="url(#au)"></path><ellipse cx="180" cy="350" rx="172" ry="21" fill="url(#au)"></ellipse><ellipse cx="180" cy="345" rx="164" ry="17" fill="#fff3d6"></ellipse>
+      <ellipse cx="180" cy="384" rx="150" ry="13" fill="#0006"/>
+      <path d="M148 350h64l14 30h-92z" fill="url(#au)"/><ellipse cx="180" cy="350" rx="172" ry="21" fill="url(#au)"/><ellipse cx="180" cy="345" rx="164" ry="17" fill="#fff3d6"/>
       <g id="tiers"></g>
-      <g id="plate"><rect x="112" y="294" width="136" height="32" rx="16" fill="url(#au)"></rect><rect x="116" y="298" width="128" height="24" rx="12" fill="#fffaf0"></rect><text id="cakeName" x="180" y="317" text-anchor="middle"></text></g>
+      <g id="plate"><rect x="112" y="294" width="136" height="32" rx="16" fill="url(#au)"/><rect x="116" y="298" width="128" height="24" rx="12" fill="#fffaf0"/><text id="cakeName" x="180" y="317" text-anchor="middle"></text></g>
       <g id="candles"></g>
     </svg>
     <div class="row"><button id="cut" class="hide">Cake kaato 🔪</button></div>
@@ -313,7 +318,7 @@ button:disabled{opacity:.35;cursor:default}
     <label for="aPass">Uska passcode (4 number)</label><input id="aPass" inputmode="numeric" maxlength="4" autocomplete="off">
     <label for="aHint">Passcode ka hint</label><input id="aHint">
     <label>Photos (pehli photo sabse upar lagegi)</label><div id="aPics"></div>
-    <label for="aAdd">Nayi photos jodo</label><input id="aAdd" type="file" accept="image/*" multiple="">
+    <label for="aAdd">Nayi photos jodo</label><input id="aAdd" type="file" accept="image/*" multiple>
     <label for="aMsg">Tumhara message</label><textarea id="aMsg" rows="9"></textarea>
     <label for="aWhen">Kis time khulega (khali chhodo to turant)</label><input id="aWhen" type="datetime-local">
     <label for="aKey">GitHub key (Save karne ke liye)</label><input id="aKey" type="password" autocomplete="off" placeholder="github_pat_…">
@@ -373,7 +378,8 @@ function momo(mood){
   ${arms}${board}</svg>`;
 }
 $$('[data-momo]').forEach(e=>e.innerHTML=momo(e.dataset.momo));
-addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5)*7,y=(e.clientY/innerHeight-.5)*6;$$('.pupil').forEach(p=>p.style.transform=`translate(${x}px,${y}px)`)});
+let eyeFrame=0;
+addEventListener('pointermove',e=>{if(eyeFrame||document.body.classList.contains('cinema'))return;const x=(e.clientX/innerWidth-.5)*7,y=(e.clientY/innerHeight-.5)*6;eyeFrame=requestAnimationFrame(()=>{eyeFrame=0;$$('.pupil').forEach(p=>p.style.transform=`translate(${x}px,${y}px)`)})},{passive:true});
 
 /* ---- decoration ---- */
 for(let i=0;i<70;i++){const s=document.createElement('i');s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s`;$('#stars').append(s)}
@@ -385,7 +391,7 @@ $('#lights').innerHTML=h}
 for(let i=0;i<36;i++){const c=document.createElementNS(NS,'circle'),a=i*Math.PI/18;c.setAttribute('cx',130+114*Math.sin(a));c.setAttribute('cy',140-114*Math.cos(a));c.setAttribute('r',3);$('#beads').append(c)}}
 
 /* ---- audio ---- */
-const intro=new Audio('intro.m4a'),song=new Audio('song.m4a');intro.loop=song.loop=true;
+const intro=new Audio('intro.m4a'),song=new Audio('song.m4a');intro.loop=song.loop=true;intro.preload=song.preload='auto';
 const play=m=>m.play().catch(()=>{});
 let muted=false;
 function unlockSong(){song.muted=true;song.play().then(()=>{if(song.muted){song.pause();song.muted=muted}}).catch(()=>{})}
@@ -416,6 +422,7 @@ function apply(){
     if(m.src){const i=new Image();i.src=m.src;i.alt=m.c;d.append(i)}else{const p=document.createElement('div');p.className='ph';p.textContent=m.e||'📷';d.append(p)}
     const p=document.createElement('p');p.textContent=!m.c||m.c==='Yaad'?WISH[$('#track').children.length%8]:m.c;d.append(p);$('#track').append(d);
   }
+  $$('#track img,#ring img,#face img').forEach(i=>i.decode&&i.decode().catch(()=>{}));
   $('#msg').textContent='';
   C.msg.split(/(\s+)/).forEach(w=>{if(/^\s*$/.test(w))$('#msg').append(w);else{const s=document.createElement('span');s.textContent=w;$('#msg').append(s)}});
 }
@@ -439,7 +446,9 @@ const rv=$('#ringView');
 rv.onpointerdown=e=>{dragX=e.clientX;rv.setPointerCapture(e.pointerId)};
 rv.onpointermove=e=>{if(dragX===null)return;const d=e.clientX-dragX;angle+=d*.4;spin=Math.max(-2,Math.min(2,d*.12))||.25;dragX=e.clientX};
 rv.onpointerup=rv.onpointercancel=()=>dragX=null;
-new IntersectionObserver(([e])=>{const was=ringOn;ringOn=e.isIntersecting;if(ringOn&&!was)turn()}).observe($('#ringSec'));
+new IntersectionObserver(([e])=>{const was=ringOn;ringOn=e.isIntersecting;if(ringOn&&!was)turn()},{rootMargin:'-2px'}).observe($('#ringSec'));
+const rest=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'-2px'});
+$$('#story>section:not(#show)').forEach(s=>rest.observe(s));
 
 /* ---- tap par dil ---- */
 $('#story').addEventListener('click',e=>{if(e.target.closest('button,img,#show,#cake'))return;for(let i=0;i<5;i++){const s=document.createElement('span');s.className='heart';s.textContent=['💛','💖','✨','🌸','💜'][i];s.style.cssText=`left:${e.clientX-13}px;top:${e.clientY-13}px;--dx:${(i-2)*34}px`;document.body.append(s);setTimeout(()=>s.remove(),1300)}});
@@ -468,7 +477,8 @@ function onScroll(){
   const lit=Math.ceil(spans.length*Math.min(1,Math.max(0,(innerHeight*.85-m.top)/(m.height+innerHeight*.15))));
   spans.forEach((s,n)=>s.classList.toggle('lit',n<lit||p>.99));
 }
-addEventListener('scroll',onScroll,{passive:true});
+let scrollFrame=0;
+addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;onScroll()})},{passive:true});
 addEventListener('resize',()=>{if($('#story').classList.contains('on')){layout();onScroll()}});
 const talker=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const say=$('#say');say.textContent=e.target.dataset.say;say.style.opacity=1;clearTimeout(say.t);say.t=setTimeout(()=>say.style.opacity=0,2800)}),{rootMargin:'-45% 0px -45% 0px'});
 $$('[data-say]').forEach(s=>talker.observe(s));
@@ -478,17 +488,37 @@ new IntersectionObserver(([e])=>document.body.classList.toggle('cinema',e.inters
 /* ---- videos, ek-ek karke ---- */
 const vids=$$('#stage video'),bars=$$('.bars b');
 let cur=0,held=false,seen=false;
-const SPEED=1.35;vids.forEach(v=>{v.defaultPlaybackRate=v.playbackRate=SPEED});
+const SPEED=1;vids.forEach(v=>{v.defaultPlaybackRate=v.playbackRate=SPEED});
 function go(n){
   vids[cur].pause();cur=n%vids.length;
   vids.forEach((v,i)=>{v.classList.toggle('cur',i===cur);bars[i].style.width=i<cur?'100%':'0'});
-  vids[cur].currentTime=0;vids[cur].playbackRate=SPEED;held=false;$('#pp').textContent='Roko';if(seen)play(vids[cur]);
+  vids[cur].currentTime=0;waitMsg();vids[cur].playbackRate=SPEED;held=false;$('#pp').textContent='Roko';if(seen)play(vids[cur]);
 }
 vids.forEach((v,i)=>{v.onended=()=>go(i+1);v.ontimeupdate=()=>{if(i===cur&&v.duration)bars[i].style.width=v.currentTime/v.duration*100+'%'}});
 new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen&&!held)play(vids[cur]);else vids[cur].pause()},{threshold:.6}).observe($('#stage'));
 $('#pp').onclick=()=>{held=!held;held?vids[cur].pause():play(vids[cur]);$('#pp').textContent=held?'Chalao':'Roko'};
 $('#next').onclick=()=>go(cur+1);
 $('#turn').onclick=()=>{const f=$('#stage').classList.toggle('flat');$('#turn').textContent=f?'Bada dikhao':'Seedha dikhao'};
+
+/* video pehle se poora utaar lo, taaki chalte waqt ruke nahi */
+const CLIPS=['c1.mp4','c2.mp4'],got=[0,0],ready=[false,false];
+function waitMsg(){const w=$('#vload');w.classList.toggle('hide',ready[cur]);w.textContent='Video aa raha hai… '+Math.round(got[cur]*100)+'%'}
+async function fetchClip(url,step){
+  const r=await fetch(url);if(!r.ok)throw new Error(r.status);
+  const total=+r.headers.get('content-length')||0,rd=r.body.getReader(),parts=[];let n=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;if(total)step(Math.min(.99,n/total))}
+  return URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
+}
+async function loadClips(){
+  for(let i=0;i<CLIPS.length;i++){
+    let src=CLIPS[i];
+    try{src=await fetchClip(CLIPS[i],x=>{got[i]=x;waitMsg()})}catch(e){}
+    vids[i].src=src;ready[i]=true;waitMsg();
+    if(i===cur&&seen&&!held)play(vids[i]);
+  }
+}
+vids.forEach((v,i)=>v.addEventListener('error',()=>{if(v.src.startsWith('blob:')){v.src=CLIPS[i];if(i===cur&&seen&&!held)play(v)}}));
+setTimeout(loadClips,0);
 
 /* ---- cake ---- */
 {
@@ -659,11 +689,13 @@ $('#preview').onclick=async()=>{if(await collect())enter()};
 $('#export').onclick=async()=>{
   if(!await collect())return;
   note('File ban rahi hai…');
-  const html=withCfg(PRISTINE.replace('media="print" onload','media="print" onload'),await cfgNow());
+  const html=withCfg(PRISTINE.replace('media="all" onload','media="print" onload'),await cfgNow());
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';a.click();
   note('Download ho gayi.');
 };
 $('#reset').onclick=()=>location.reload();
 
 apply();tick();swing();
-</script></body></html>
+</script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ek Surprise ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--ink:#1b1035;--ink2:#32205c;--gold:#ffc857;--rose:#ff5d8f;--cream:#fff6ea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,sans-serif;background:radial-gradient(circle at 50% 0,#43297a,var(--ink) 65%) fixed;color:var(--cream);min-height:100vh;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2}
+.screen{display:none;min-height:100vh;min-height:100dvh;padding:28px 18px;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;position:relative;z-index:1}
+.screen.on{display:flex;animation:in .7s ease}
+@keyframes in{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.card{background:linear-gradient(160deg,#ffffff1c,#ffffff0a);border:1px solid #ffc85755;border-radius:26px;padding:22px;width:min(440px,100%);box-shadow:0 20px 60px #0007;backdrop-filter:blur(8px)}
+button{font:600 16px Poppins,system-ui,sans-serif;border:0;border-radius:99px;padding:13px 28px;cursor:pointer;background:linear-gradient(135deg,var(--gold),#ff9f5a);color:var(--ink);box-shadow:0 8px 22px #0005}
+button:active{transform:scale(.94)}
+button.alt{background:#ffffff1f;color:var(--cream);border:1px solid #ffffff44}
+.momo{width:170px;height:170px;animation:bob 2.4s ease-in-out infinite}
+.momo.small{width:110px;height:110px}
+@keyframes bob{50%{transform:translateY(-10px) rotate(3deg)}}
+.photo{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid var(--gold);box-shadow:0 0 40px #ffc85766}
+.hide{display:none!important}
+/* clock */
+#clock{width:190px;height:190px;border-radius:50%;border:6px solid var(--gold);position:relative;box-shadow:0 0 50px #ffc85755,inset 0 0 30px #0008}
+#clock i{position:absolute;left:50%;bottom:50%;width:4px;margin-left:-2px;background:var(--cream);transform-origin:bottom;border-radius:4px}
+#count{font:800 30px Fraunces,Georgia,serif;color:var(--gold)}
+/* lock */
+.dots{display:flex;gap:14px;justify-content:center;margin:14px 0}
+.dots b{width:18px;height:18px;border-radius:50%;border:2px solid var(--gold)}
+.dots b.f{background:var(--gold)}
+.pad{display:grid;grid-template-columns:repeat(3,70px);gap:12px;justify-content:center}
+.pad button{width:70px;height:70px;padding:0;font-size:22px;background:var(--cream);box-shadow:0 5px 0 #c9b79c}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+/* gifts */
+.gifts{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(440px,100%)}
+.gift{background:#ffffff14;color:var(--cream);border:1px solid #ffc85755;border-radius:22px;padding:22px 8px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.gift span{font-size:52px;animation:bob 2s ease-in-out infinite}
+.gift.seen{border-color:var(--gold);background:#ffc85728}
+/* memories */
+.mem{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;width:min(700px,100vw);padding:24px 16px}
+.pol{flex:0 0 230px;scroll-snap-align:center;background:var(--cream);color:var(--ink);padding:10px 10px 14px;border-radius:8px;transform:rotate(-3deg);box-shadow:0 14px 30px #0008}
+.pol:nth-child(even){transform:rotate(3deg)}
+.pol img,.pol div.ph{width:100%;height:230px;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:70px;background:linear-gradient(135deg,#ffd9e4,#ffe9b8)}
+.pol p{margin-top:8px;font-weight:600;font-size:14px}
+#msg{white-space:pre-wrap;line-height:1.9;text-align:center}
+/* video */
+video{width:min(720px,100%);border-radius:18px;border:2px solid #ffc85788;box-shadow:0 18px 50px #000a;background:#000}
+/* cake */
+#cake{width:260px;cursor:pointer}
+.flame{transform-box:fill-box;transform-origin:bottom;animation:fl .35s infinite alternate}
+@keyframes fl{to{transform:scale(.85,1.2)}}
+.out .flame{display:none}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:5}
+/* admin */
+#admin{justify-content:flex-start}
+#admin label{display:block;text-align:left;font-size:13px;margin:12px 0 4px;color:var(--gold)}
+#admin input,#admin textarea{width:100%;font:14px Poppins,system-ui,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid #ffffff33;background:#0004;color:var(--cream)}
+#admin .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+#note{color:var(--gold);font-size:13px;margin-top:10px;min-height:20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+#big{position:fixed;inset:0;z-index:9;background:#000d;display:none;align-items:center;justify-content:center;padding:16px}
+#big img{max-width:100%;max-height:100%;border-radius:12px}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="big"><img alt=""></div>
+
+<section class="screen on" id="start">
+  <div id="clock"><i id="hh" style="height:28%"></i><i id="mh" style="height:40%"></i></div>
+  <div id="count"></div>
+  <h2 id="startTitle">Kisi khaas ke liye ek surprise…</h2>
+  <button id="openBtn">Kholne ke liye tap karo 🎁</button>
+  <p style="font-size:12px;opacity:.7">🔊 Sound on rakhna</p>
+</section>
+
+<section class="screen" id="lock">
+  <div data-momo="hi" class="momo small"></div>
+  <div class="card" id="lockCard">
+    <h2>Secret Passcode</h2>
+    <p id="hint" style="font-size:13px;margin-top:6px"></p>
+    <div class="dots"></div>
+    <div class="pad" id="pad"></div>
+  </div>
+</section>
+
+<section class="screen" id="ask">
+  <img class="photo hide" data-photo alt="">
+  <h1>Hey <span data-name></span>! 👋</h1>
+  <h3 id="q">Maine tumhare liye kuch banaya hai… dekhna hai?</h3>
+  <div id="askMomo" class="momo"></div>
+  <div style="display:flex;gap:16px;position:relative"><button id="yes">Haan! 😍</button><button id="no" class="alt">Nahi 🙄</button></div>
+</section>
+
+<section class="screen" id="gifts">
+  <div data-momo="party" class="momo small"></div>
+  <h1>Chaar gifts, sab tumhare</h1>
+  <p>Ek-ek karke kholo ✨</p>
+  <div class="gifts">
+    <button class="gift" data-go="memories"><span>📸</span>Yaadein</button>
+    <button class="gift" data-go="letter"><span>💌</span>Dil ki baat</button>
+    <button class="gift" data-go="videos"><span>🎬</span>Videos</button>
+    <button class="gift" data-go="cakeS"><span>🎂</span>Cake</button>
+  </div>
+</section>
+
+<section class="screen" id="memories">
+  <h1>Humari Yaadein</h1>
+  <div class="mem" id="memList"></div>
+  <p style="font-size:12px;opacity:.7">← swipe karo →</p>
+  <button data-go="gifts">Wapas gifts par</button>
+</section>
+
+<section class="screen" id="letter">
+  <img class="photo hide" data-photo alt="">
+  <div class="card"><h2>Happy Birthday, <span data-name></span> 💛</h2><br><p id="msg"></p></div>
+  <button data-go="gifts">Wapas gifts par</button>
+</section>
+
+<section class="screen" id="videos">
+  <h1>Tumhare liye ek chhota sa show</h1>
+  <video id="v1" src="v1.mp4" muted playsinline controls loop preload="none" poster="v1.jpg"></video>
+  <video id="v2" src="v2.mp4" muted playsinline controls loop preload="none" poster="v2.jpg"></video>
+  <button data-go="gifts">Wapas gifts par</button>
+</section>
+
+<section class="screen" id="cakeS">
+  <h1 id="cakeTitle">Aankh band karo, wish maango</h1>
+  <svg id="cake" viewBox="0 0 260 230" aria-label="cake">
+    <ellipse cx="130" cy="208" rx="122" ry="16" fill="#e9dcff"/>
+    <rect x="35" y="140" width="190" height="66" rx="16" fill="#ff5d8f"/>
+    <rect x="62" y="88" width="136" height="58" rx="14" fill="#ffc857"/>
+    <path d="M35 156q16 26 32 0t32 0 31 0 32 0 31 0 32 0v-8q0-10-14-10H49q-14 0-14 10z" fill="#fff6ea"/>
+    <path d="M62 102q11 20 23 0t23 0 22 0 23 0 22 0 23 0v-4q0-10-12-10H74q-12 0-12 10z" fill="#fff6ea"/>
+    <g fill="#8f6bff"><rect x="86" y="52" width="9" height="38" rx="3"/><rect x="126" y="44" width="9" height="46" rx="3"/><rect x="166" y="52" width="9" height="38" rx="3"/></g>
+    <g fill="#ffdf6b"><ellipse class="flame" cx="90.5" cy="40" rx="7" ry="12"/><ellipse class="flame" cx="130.5" cy="32" rx="7" ry="12"/><ellipse class="flame" cx="170.5" cy="40" rx="7" ry="12"/></g>
+  </svg>
+  <p id="cakeTip">Wish maang li? Cake par tap karke candles bujhao 🌬️</p>
+  <div data-momo="party" class="momo small"></div>
+  <button class="alt" id="relight">Candles phir jalao 🕯️</button>
+  <button data-go="gifts">Wapas gifts par</button>
+</section>
+
+<section class="screen" id="admin">
+  <h1>🛠️ Admin Panel</h1>
+  <div class="card">
+    <label>Dost ka naam</label><input id="aName">
+    <label>Uska birthday passcode (4 se 8 ank, jaise 15082004)</label><input id="aPass" inputmode="numeric" maxlength="8">
+    <label>Passcode hint</label><input id="aHint">
+    <label>Dost ki photo</label><input id="aPhoto" type="file" accept="image/*">
+    <label>Message</label><textarea id="aMsg" rows="6"></textarea>
+    <label>Yaadon ki photos (ek saath kai chun sakte ho, max 8)</label><input id="aMems" type="file" accept="image/*" multiple>
+    <div id="aCaps"></div>
+    <label>Countdown: kis time khulega (khali chhodo = turant)</label><input id="aWhen" type="datetime-local">
+    <div class="row"><button id="save">Save & Preview</button><button id="export">Nayi index.html download ⬇️</button><button class="alt" id="reset">Reset</button></div>
+    <p id="note"></p>
+  </div>
+</section>
+
+<script type="application/json" id="cfg">{}</script>
+<script>
+const PRISTINE='<!DOCTYPE html>\n'+document.documentElement.outerHTML; // export ke liye, kuch badalne se pehle
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ADMIN='0307';
+const DEF={name:'Dost',pass:'2512',hint:'Tumhara birthday (DDMM)',photo:'',when:'',mems:[],
+msg:'Aaj ka din tumhara hai.\nTum ho to sab kuch thoda zyada achha lagta hai.\nHamesha hanste raho, aur is saal tumhari har wish poori ho.\n\nHappy Birthday! 🎉'};
+const baked=JSON.parse($('#cfg').textContent);
+let store=null; // sirf original (admin wali) file me
+try{if(!baked.name)store=JSON.parse(localStorage.getItem('bday-cfg'))}catch(e){}
+let C={...DEF,...baked,...store};
+
+/* ---- original mascot: Momo ---- */
+function momo(mood){
+  const eyes=mood==='sad'?'<path d="M62 100l18 6M138 100l-18 6" stroke="#32205c" stroke-width="5" stroke-linecap="round"/><circle cx="72" cy="114" r="6"/><circle cx="128" cy="114" r="6"/><path d="M70 126q-7 12 0 14t0-14z" fill="#7cc7ff"/>'
+   :mood==='party'?'<path d="M62 112q10-14 20 0M118 112q10-14 20 0" fill="none" stroke="#32205c" stroke-width="6" stroke-linecap="round"/>'
+   :'<circle cx="72" cy="108" r="9"/><circle cx="128" cy="108" r="9"/><circle cx="75" cy="105" r="3" fill="#fff"/><circle cx="131" cy="105" r="3" fill="#fff"/>';
+  const mouth=mood==='sad'?'<path d="M84 142q16-14 32 0" fill="none" stroke="#32205c" stroke-width="5" stroke-linecap="round"/>':'<path d="M82 128q18 30 36 0z" fill="#d93a6a"/>';
+  return `<svg viewBox="0 0 200 200" width="100%" height="100%"><path d="M22 140C18 100 60 74 86 56q6-18 14-4 8-14 14 4c26 18 68 44 64 84-3 30-36 42-78 42s-75-12-78-42z" fill="#fff1d6" stroke="#c99a63" stroke-width="5"/><path d="M100 60v24M82 66q-4 14-16 24M118 66q4 14 16 24" fill="none" stroke="#c99a63" stroke-width="4" stroke-linecap="round"/><path d="M106 52l38-40 6 56z" fill="#8f6bff"/><circle cx="145" cy="12" r="9" fill="#ffc857"/><g fill="#32205c">${eyes}</g><ellipse cx="54" cy="130" rx="11" ry="7" fill="#ff9bb8"/><ellipse cx="146" cy="130" rx="11" ry="7" fill="#ff9bb8"/>${mouth}</svg>`;
+}
+$$('[data-momo]').forEach(e=>e.innerHTML=momo(e.dataset.momo));
+
+/* ---- media ---- */
+const intro=new Audio('intro.m4a'),song=new Audio('song.m4a');
+intro.loop=song.loop=true;
+const play=m=>m.play().catch(()=>{});
+
+function show(id){
+  $$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+  $$('video').forEach(v=>{v.pause()});
+  if(id==='videos')play($('#v1'));
+  if(id==='cakeS'){$('#cake').classList.remove('out');$('#cakeTitle').textContent='Aankh band karo, wish maango';$('#cakeTip').classList.remove('hide')}
+  scrollTo(0,0);
+}
+$$('video').forEach(v=>v.addEventListener('play',()=>$$('video').forEach(o=>o!==v&&o.pause())));
+$$('[data-go]').forEach(b=>b.onclick=()=>{b.classList.contains('gift')&&b.classList.add('seen');show(b.dataset.go)});
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function apply(){
+  $$('[data-name]').forEach(e=>e.textContent=C.name);
+  $$('[data-photo]').forEach(e=>{e.classList.toggle('hide',!C.photo);if(C.photo)e.src=C.photo});
+  $('#msg').textContent=C.msg;$('#hint').textContent='Hint: '+C.hint;
+  const m=C.mems.length?C.mems:[{c:'Pehli mulaqat',e:'🤝'},{c:'Pagalpanti',e:'🤪'},{c:'Party time',e:'🥳'},{c:'Aur bhi bahut',e:'💛'}];
+  $('#memList').innerHTML=m.map(x=>`<div class="pol">${x.src?`<img src="${esc(x.src)}" alt="">`:`<div class="ph">${x.e||'📷'}</div>`}<p>${esc(x.c)}</p></div>`).join('');
+}
+
+/* ---- clock + countdown ---- */
+function tick(){
+  const left=C.when?new Date(C.when)-Date.now():0,wait=left>0,n=new Date();
+  $('#hh').style.transform=`rotate(${(n.getHours()%12)*30+n.getMinutes()/2}deg)`;
+  $('#mh').style.transform=`rotate(${n.getMinutes()*6+n.getSeconds()/10}deg)`;
+  $('#openBtn').classList.toggle('hide',wait);
+  if(wait){const s=Math.floor(left/1000),p=x=>String(x).padStart(2,'0');$('#count').textContent=`${Math.floor(s/86400)}d ${p(Math.floor(s/3600)%24)}:${p(Math.floor(s/60)%60)}:${p(s%60)}`}
+  else $('#count').textContent='';
+}
+setInterval(tick,1000);
+let preview=false;
+$('#openBtn').onclick=()=>{play(intro);resetPad();show('lock')};
+/* admin countdown ke dauran bhi andar ja sake: ghadi par 5 baar tap */
+let taps=0;$('#clock').onclick=()=>{if(++taps===5){taps=0;play(intro);resetPad();show('lock')}};
+
+/* ---- passcode ---- */
+let code='';
+function dots(){const n=Math.max(C.pass.length,code.length);$('.dots').innerHTML=Array.from({length:n},(_,i)=>`<b class="${i<code.length?'f':''}"></b>`).join('')}
+function resetPad(){code='';dots()}
+function key(k){
+  if(k==='⌫'){code=code.slice(0,-1);return dots()}
+  if(code.length>=C.pass.length&&code.length>=4)return;
+  code+=k;dots();
+  if(code!==ADMIN&&code.length<C.pass.length)return;
+  setTimeout(()=>{
+    if(code===ADMIN){intro.pause();openAdmin()}
+    else if(code===C.pass){intro.pause();song.currentTime=0;play(song);boom();resetAsk();show('ask')}
+    else{const c=$('#lockCard');c.classList.add('shake');$('#hint').textContent='Galat passcode 🙈 Hint: '+C.hint;setTimeout(()=>c.classList.remove('shake'),450)}
+    resetPad();
+  },220);
+}
+['1','2','3','4','5','6','7','8','9','⌫','0','♥'].forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>k!=='♥'&&key(k);$('#pad').append(b)});
+addEventListener('keydown',e=>{if($('#lock').classList.contains('on')){if(/^\d$/.test(e.key))key(e.key);if(e.key==='Backspace')key('⌫')}});
+
+/* ---- yes / no ---- */
+let step=0,nos=0;
+const Q=['Maine tumhare liye kuch banaya hai… dekhna hai?','Pakka excited ho? 👀'];
+function resetAsk(){step=0;nos=0;$('#q').textContent=Q[0];$('#askMomo').innerHTML=momo('hi');$('#no').style.transform='';$('#no').textContent='Nahi 🙄';$('#yes').style.transform=''}
+$('#yes').onclick=()=>{if(!step){step=1;$('#q').textContent=Q[1];$('#askMomo').innerHTML=momo('party');$('#no').textContent='Bahut! 🤩';$('#no').style.transform='';$('#yes').style.transform='';boom()}else{boom();show('gifts')}};
+$('#no').onclick=()=>{if(step){boom();return show('gifts')}nos++;$('#askMomo').innerHTML=momo('sad');$('#q').textContent=['Aise kaise nahi? 🥺','Ek baar haan bol do na!','No button bhaag gaya 😜'][Math.min(nos-1,2)];$('#no').style.transform=`translate(${(nos%2?-1:1)*40}px,${50+nos%3*12}px) scale(${Math.max(.6,1-nos*.1)})`;$('#yes').style.transform=`scale(${Math.min(1.45,1+nos*.12)})`};
+
+$('#cake').onclick=()=>{$('#cake').classList.add('out');$('#cakeTitle').textContent='Happy Birthday, '+C.name+'! 🎉';$('#cakeTip').classList.add('hide');boom();setTimeout(boom,500);setTimeout(boom,1100)};
+
+$('#memList').onclick=e=>{if(e.target.tagName==='IMG'){$('#big img').src=e.target.src;$('#big').style.display='flex'}};
+$('#big').onclick=()=>$('#big').style.display='none';
+
+$('#relight').onclick=()=>show('cakeS');
+
+/* ---- confetti ---- */
+const cv=$('#fx'),g=cv.getContext('2d');let P=[],running=false;
+function boom(){cv.width=innerWidth;cv.height=innerHeight;for(let i=0;i<130;i++)P.push({x:cv.width/2,y:cv.height*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*13-2,c:['#ffc857','#ff5d8f','#8f6bff','#7cc7ff','#fff6ea'][i%5],s:5+Math.random()*6,a:Math.random()*6});if(!running){running=true;draw()}}
+function draw(){g.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.y<cv.height+20);for(const p of P){p.vy+=.28;p.vx*=.985;p.x+=p.vx;p.y+=Math.min(p.vy,5);p.a+=.15;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);g.restore()}if(P.length)requestAnimationFrame(draw);else running=false}
+
+/* ---- admin ---- */
+let D; // draft
+function caps(){$('#aCaps').innerHTML='';D.mems.forEach((m,i)=>{const d=document.createElement('input');d.value=m.c;d.placeholder='Photo '+(i+1)+' ka caption';d.style.marginTop='8px';d.oninput=()=>m.c=d.value;$('#aCaps').append(d)})}
+function openAdmin(){
+  D=JSON.parse(JSON.stringify(C));
+  $('#aName').value=D.name;$('#aPass').value=D.pass;$('#aHint').value=D.hint;$('#aMsg').value=D.msg;$('#aWhen').value=D.when;
+  $('#aPhoto').value=$('#aMems').value='';$('#note').textContent='';caps();show('admin');
+}
+function shrink(file){return new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(file);i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};i.onerror=no;i.src=u})}
+let busy=Promise.resolve();
+const bad=()=>$('#note').textContent='⚠️ Yeh photo nahi khuli. JPG ya PNG try karo.';
+$('#aPhoto').onchange=e=>{const f=e.target.files[0];if(f)busy=shrink(f).then(s=>D.photo=s,bad)};
+$('#aMems').onchange=e=>{busy=Promise.all([...e.target.files].slice(0,8).map(shrink)).then(a=>{D.mems=a.map(src=>({src,c:'Yaad'}));caps()},bad)};
+async function collect(){
+  await busy;
+  const pass=$('#aPass').value.trim();
+  if(!/^\d{4,8}$/.test(pass)){$('#note').textContent='⚠️ Passcode 4 se 8 ank ka hona chahiye.';return false}
+  if(pass.startsWith(ADMIN)){$('#note').textContent='⚠️ Yeh admin passcode hai, dost ke liye doosra rakho.';return false}
+  C={...D,name:$('#aName').value.trim()||'Dost',pass,hint:$('#aHint').value,msg:$('#aMsg').value,when:$('#aWhen').value};
+  apply();tick();
+  try{localStorage.setItem('bday-cfg',JSON.stringify(C))}catch(e){$('#note').textContent='Browser me save nahi hua, par download kaam karega.'}
+  return true;
+}
+$('#save').onclick=async()=>{if(await collect()){resetPad();play(intro);show('lock')}};
+$('#export').onclick=async()=>{
+  if(!await collect())return;
+  const json=JSON.stringify(C).replace(/</g,'\\u003c');
+  const html=PRISTINE.replace(/(<script type="application\/json" id="cfg">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  a.download='index.html';a.click();
+  $('#note').textContent='✅ index.html download ho gayi. GitHub par purani index.html ki jagah ise upload karo.';
+};
+$('#reset').onclick=()=>{try{localStorage.removeItem('bday-cfg')}catch(e){}C={...DEF,...baked};apply();openAdmin()};
+
+apply();tick();
+</script>
+</body>
+</html>
